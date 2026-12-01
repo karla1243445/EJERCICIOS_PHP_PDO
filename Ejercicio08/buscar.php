@@ -1,6 +1,6 @@
 <?php
-//require  '../Ejercicio02/conexion.php';
-require __DIR__ . '/../conexion.php';
+require  '../Ejercicio02/conexion.php';
+//require __DIR__ . '/../conexion.php';
 
 
 

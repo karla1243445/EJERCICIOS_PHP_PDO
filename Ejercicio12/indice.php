@@ -1,5 +1,6 @@
 <?php
-require __DIR__ . '/../conexion.php';
+//require __DIR__ . '/../conexion.php';
+require  '../conexionClase.php';
 $sql1='select id, nombre from productos';
     
 $stmt1= $pdo->query($sql1);

@@ -1,25 +1,27 @@
 <?php
-require __DIR__ . '/../conexion.php';
+require __DIR__ . '/../conexionClase.php';
 
 
 
 if(isset($_GET['categoria'])){
     $categoriaRecibida= $_GET['categoria'];
 
-    $sql2= 'select nombre
+    $sql2= 'select nombre, precio,id
             from productos
             where categoria= :cate';
 
     $stmt2= $pdo->prepare($sql2);
     $darValores= $stmt2->execute(['cate' => $categoriaRecibida]);
-    $productos = $stmt2->fetchAll(PDO::FETCH_COLUMN);
+    $productos = $stmt2->fetchAll();
     echo "PRODUCTOS DE LA CATEGORIA: ". $categoriaRecibida;
     echo "<br>";
+    echo "<br>";
     foreach($productos as $producto){
-        echo $producto;
+        echo "<a href='../Ejercicio12/ficha.php?identificador={$producto['id']}'>{$producto['nombre']}</a> - ";
+        echo $producto['precio'];
         echo "<br>";
     }
-    
+
 }else{
     
 
