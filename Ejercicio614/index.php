@@ -1,6 +1,6 @@
 <?php
-require  '../conexionClase.php';
-
+//require  '../conexionClase.php';
+require '../conexion.php';
     $sql1= 'select nombre from usuarios ';
     $stmt= $pdo->query($sql1);
     $filas= $stmt->fetchAll(PDO::FETCH_COLUMN);
